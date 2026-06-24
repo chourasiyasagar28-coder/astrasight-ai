@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AstraSight AI | Object Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand-row"><div class="brand-mark">A</div><div><div class="eyebrow"><span></span> ASTRASIGHT AI</div><p class="brand-caption">VISION WORKSPACE</p></div><span class="system-status"><b></b> Ready to scan</span></div>
+      <h1>Your calm, local <em>vision assistant.</em></h1>
+      <p class="intro">Upload one image or use your camera. AstraSight marks the objects it recognizes and explains the result as you go.</p>
+    </header>
+
+    <section class="workspace" aria-label="Object detection workspace">
+      <form id="detect-form" class="control-panel">
+        <div class="panel-heading">
+          <p class="step">STEP 1 OF 3</p>
+          <h2>Choose what to scan</h2>
+        </div>
+
+        <div class="mode-switch" role="group" aria-label="Detection input mode">
+          <button type="button" class="mode-button active" data-mode="image">Image</button>
+          <button type="button" class="mode-button" data-mode="camera">Live camera</button>
+        </div>
+        <div id="image-controls">
+        <label class="drop-zone" id="drop-zone" for="image-input">
+          <input id="image-input" name="image" type="file" accept="image/png,image/jpeg,image/webp" required>
+          <span class="upload-icon">↑</span>
+          <strong>Drop an image here</strong>
+          <small>or click to browse · JPG, PNG, WebP</small>
+        </label>
+        <p id="file-name" class="file-name" aria-live="polite">No image selected</p>
+        </div>
+        <div id="camera-controls" hidden>
+          <video id="camera-preview" autoplay playsinline muted></video>
+          <p class="camera-note">Camera frames are processed locally by the backend.</p>
+        </div>
+
+        <label for="model">Model</label>
+        <select id="model" name="model">
+          <option value="yolov8n">YOLOv8 Nano — faster</option>
+          <option value="yolo11s">YOLO11 Small — more detailed</option>
+        </select>
+
+        <div class="range-label"><label for="confidence">Confidence threshold</label><output id="confidence-value">25%</output></div>
+        <input id="confidence" name="confidence" type="range" min="0.05" max="0.9" value="0.25" step="0.05">
+
+        <button type="submit" id="detect-button">Run detection <span>→</span></button>
+        <button type="button" id="stop-camera" class="stop-button" hidden>Stop live camera</button>
+        <p id="error-message" class="error" role="alert"></p>
+        <aside class="guide-card">
+          <div class="guide-icon">?</div>
+          <div><strong>New here?</strong><p><b>1.</b> Choose Image or Live camera. <b>2.</b> Select a model. <b>3.</b> Press Run detection and check your result.</p></div>
+        </aside>
+      </form>
+
+      <section class="output-panel">
+        <div class="panel-heading"><p class="step">STEP 2 OF 3</p><h2>Your result appears here</h2></div>
+        <div id="image-stage" class="image-stage">
+          <div class="empty-state"><div class="focus-mark"></div><p>Your annotated image will appear here.</p></div>
+          <img id="result-image" alt="Annotated object-detection result" hidden>
+        </div>
+        <div class="result-summary"><span id="result-count">Waiting for an image</span><span id="status-dot" class="status-dot"></span></div>
+        <p class="result-hint">Beginner tip: use 25% to start. Lower it to find more objects; raise it for stricter results.</p>
+        <div class="result-actions">
+          <a id="download-result" class="download-button" download="astrasight-detection.jpg" hidden>Download result ↓</a>
+          <button type="button" id="clear-result" class="clear-button">Clear workspace</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="analytics" aria-label="Detection analytics">
+      <article class="metric-card"><span class="metric-label">OBJECTS FOUND</span><strong id="metric-count">—</strong><small>in current analysis</small></article>
+      <article class="metric-card"><span class="metric-label">UNIQUE CLASSES</span><strong id="metric-classes">—</strong><small>recognized categories</small></article>
+      <article class="metric-card"><span class="metric-label">AVG. CONFIDENCE</span><strong id="metric-confidence">—</strong><small>model certainty</small></article>
+      <article class="metric-card model-card"><span class="metric-label">ACTIVE MODEL</span><strong id="metric-model">YOLOv8</strong><small id="metric-mode">image analysis</small></article>
+    </section>
+
+    <section id="detections-section" class="detections" hidden>
+      <div class="detection-heading"><p class="step">STEP 3 OF 3</p><h2>Objects found</h2></div>
+      <div id="detection-list" class="detection-list"></div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

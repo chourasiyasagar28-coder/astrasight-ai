@@ -1,0 +1,16 @@
+cd open_cv_project 
+
+python -m venv venv
+.\venv\Scripts\activate
+
+MobileNetSSD_deploy Model:
+python real_time_object_detection.py --prototxt MobileNetSSD_deploy.prototxt.txt --model MobileNetSSD_deploy.caffemodel
+
+Yolo V8 n Model:
+python yolo_object_detection.py
+
+RT_DETR C2 l Model:
+python rtdetr_detector.py    
+
+Yolo V11 s Model:
+python yolo11_live.py      
